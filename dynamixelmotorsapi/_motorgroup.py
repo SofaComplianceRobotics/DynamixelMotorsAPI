@@ -462,8 +462,8 @@ class MotorGroup:
             addr_fn: callable(MotorConfig) -> int, returns the register address for that motor.
             value:   the byte value to write.
         """
-        if platform == "darwin":
-            sleep(0.05) # on MacOS, the USB serial driver is a bit longer to flush a SyncWrite so if there is a Write jut after, there is collision. We then need to wait a bit before writing
+        if platform.system().lower() == "darwin":
+            sleep(0.005) # on MacOS, the USB serial driver is a bit longer to flush a SyncWrite so if there is a Write jut after, there is collision. We then need to wait a bit before writing
 
         for cfg in self.motorsConfig:
             addr = addr_fn(cfg)
